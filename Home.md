@@ -26,7 +26,7 @@ Instructions for use of the docker on non-Linux OSes (For Linux adapt using inst
 * Run: ``sudo docker build --no-cache --rm -t "ibmresearch/quetzalload" .``
 
 ## Set up Quetzal Container for Querying PostgreSQL with Docker
-* To query data, we need to build an image customized for querying data cd /vagrant/docker/queryImage
+* To query data, we need to build an image customized for querying data ``cd /vagrant/docker/queryImage``
 
 * Run: ``sudo docker build --no-cache --rm -t "ibmresearch/quetzalquery" .``
 
