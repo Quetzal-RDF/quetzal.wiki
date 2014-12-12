@@ -13,7 +13,7 @@ Instructions for use of the docker on non-Linux OSes (For Linux adapt using inst
 
 * ssh into a vagrant VM with: ``vagrant ssh``
 
-* Copy your ssh keys for the github repository into sparqltosqlbase so it can be visible in your VM /vagrant folder, then move them into the /root/.ssh (you will need to create the .ssh directory in /root using: sudo mkdir /root/.ssh. Then: ``cp /vagrant/id_rsa* /root/.ssh``
+* Copy your ssh keys for the github repository into sparqltosqlbase so it can be visible in your VM /vagrant folder, then move them into the /root/.ssh (you will need to create the .ssh directory in /root using: ``sudo mkdir /root/.ssh``. Then: ``cp /vagrant/id_rsa* /root/.ssh``
 
 ``cd /vagrant/docker/baseImage``
 
