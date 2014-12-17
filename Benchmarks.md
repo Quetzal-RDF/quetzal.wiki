@@ -15,7 +15,7 @@ Known problems and workarounds:
 ##PostgreSQL configuration
 
 #LUBM 100M
-LUBM is a benchmark designed to test OWL reasoners, and tests whether systems can perform OWL-DL reasoning.  Because the Quetzal libraries support only the OWL-QL profile, we *expanded* the LUBM queries using the ontology.  Queries can be found here.  The table below shows query performance in milliseconds averaged across 10 runs of the query (the first run is discarded, mean times are computed for the remaining 9 runs).  Standard deviations are in parentheses.
+LUBM is a benchmark designed to test OWL reasoners, and tests whether systems can perform OWL-DL reasoning.  Because the Quetzal libraries support only the OWL-QL profile, we *expanded* the LUBM queries using the ontology.  Queries can be found here.  The table below shows query performance in milliseconds averaged across 10 runs of the query (the first run is discarded, mean times are computed for the remaining 9 runs).  Both systems (DB2 and PostgreSQL were given the opportunity to 'self tune' by warm up runs prior to this measurement.  Standard deviations are in parentheses.
 
 | Query    |      DB2          |  PostgreSQL |
 |----------|------------------:|------------:|
