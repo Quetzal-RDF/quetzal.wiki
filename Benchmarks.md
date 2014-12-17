@@ -1,4 +1,5 @@
 #Machine characteristics
+132 G RAM, 64 core machine, 5 TB SSD drive.
 
 #Software settings
 ## DB2 configuration
