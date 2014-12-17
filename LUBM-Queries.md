@@ -1,3 +1,4 @@
+LUBM Queries using OWL QL expansion.  Note queries 11 and 12 in the original benchmark are not amenable to OWL QL expansion.
 * Query 1: SELECT DISTINCT  ?x
 WHERE
   { ?x <http://www.lehigh.edu/~zhp2/2004/0401/univ-bench.owl#takesCourse> <http://www.Department0.University0.edu/GraduateCourse0> .
