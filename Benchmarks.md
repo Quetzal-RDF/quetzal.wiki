@@ -26,19 +26,19 @@ LUBM is a benchmark designed to test OWL reasoners, and tests whether systems ca
 | Query    |      DB2          |  PostgreSQL |
 |----------|------------------:|------------:|
 | Q1       |  32.89 (0.63)     |   41.67 (0.89)          |
-| Q2       |  5612.44 (475.15) |  113917* (36.26)           |
+| Q2       |  5612.44 (475.15) |  113917 (36.26)           |
 | Q3       | 23 (0)            |   24.55 (0.18)          |
 | Q4       | 1152.78 (17.92)   |   179.11 (4.37)          |
 | Q5       |  63.11 (1.04)     |     62.67 (1.22)        |
 | Q6       |  20447.9 (10.96)|      41203.3 (183.11)       |
 | Q7       | 32.11 (0.37)      |   38.33 (0.44)          |
 | Q8       | 337.44 (0.52)     |   3628.44 (4.48)          |
-| Q9       | 6721.56 (56.81)     |  156218* (148.59)           |
+| Q9       | 6721.56 (56.81)     |  156218 (148.59)           |
 | Q10      | 23.66 (0.22)      |    24.89 (0.30)         |
 | Q13      | 77.55 (1.52)      |    71.56 (2.19)        |
 | Q14      | 8300 (103) |     26107.2 (617.07)        |
 
-* These queries in PostgreSQL do not seem to use the indexes present.  We are not experts in PostgreSQL tuning, but we did try very hard to have the query optimizer pick up the indexes, unsuccessfully.  If there are any PostgreSQL experts out there who see an obvious problem with these queries please let us know.
+Queries 2 and 9 in PostgreSQL do not seem to use the indexes present.  We are not experts in PostgreSQL tuning, but we did try very hard to have the query optimizer pick up the indexes, unsuccessfully.  If there are any PostgreSQL experts out there who see an obvious problem with these queries please let us know.
 
 #SP2B 100M
 [SP2B](http://www2.informatik.uni-freiburg.de/~mschmidt/docs/sp2b.pdf) is a benchmark about DBLP authors, articles and journals.  We used the benchmark as is, but Q4 requires a cross product which simply does not work for any system, as we describe in [SIGMOD 2013](https://cs.uwaterloo.ca/~gweddell/cs848/papers/Bornea.pdf).  
