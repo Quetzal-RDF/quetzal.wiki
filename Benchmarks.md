@@ -45,22 +45,22 @@ Queries 2 and 9 in PostgreSQL do not seem to use the indexes present.  We are no
 
 | Query    |      DB2          |  PostgreSQL |
 |----------|------------------:|------------:|
-| Q1       |  37.11 (0.37)     |             |
-| Q2       |  140994 (352.19)  |             |
-| Q3a      | 2259.56 (13.19)   |             |
-| Q3b      | 381.56 (4.15)     |             |
-| Q3c      | 4420.33 (19.89)   |             |
-| Q5a      | 46424.4 (39.48)   |             |
-| Q5b      | 22954.3 (8.89)    |             |
-| Q6       | 655642 (21084.8)  |             |
-| Q7       | 75844.8 (31.59)   |             |
-| Q8       | 420.33 (4.44)     |             |
-| Q9       | 41898.1 (245.04)  |             |
-| Q10      | 29.11 (0.04)      |             |
-| Q11      | 7309 (4.33)       |             |
+| Q1       |  37.11 (0.37)     |   49.55 (0.85)          |
+| Q2       |  140994 (352.19)  |  441001 (12927.3)           |
+| Q3a      | 2259.56 (13.19)   |  65842.9 (154.03)           |
+| Q3b      | 381.56 (4.15)     |  62277 (67.33)           |
+| Q3c      | 4420.33 (19.89)   |   62252.7 (22.44)          |
+| Q5a      | 46424.4 (39.48)   |   Timeout          |
+| Q5b      | 22954.3 (8.89)    |   730989 (9207.89)          |
+| Q6       | 655642 (21084.8)  |     1.16238e+06 (11838.5)        |
+| Q7       | 75844.8 (31.59)   |    Timeout         |
+| Q8       | 420.33 (4.44)     |  1252.44 (11.81)           |
+| Q9       | 41898.1 (245.04)  |   Timeout          |
+| Q10      | 29.11 (0.04)      |    33.11 (2.08)         |
+| Q11      | 7309 (4.33)       |   45072.7 (5156.89)          |
 | Q12a     | 71.44 (0.15)      |             |
-| Q12b     | 115.77 (0.59)     |             |
-| Q12c     | 16.33 (0.11)      |             |
+| Q12b     | 115.77 (0.59)     |   244 (18)          |
+| Q12c     | 16.33 (0.11)      |      19.44 (0.19)       |
 
 #DBpedia.
 We used the [DBpedia SPARQL benchmark](http://iswc2011.semanticweb.org/fileadmin/iswc/Papers/Research_Paper/03/70310448.pdf) with the DBpedia 3.7 dataset.  Because the original queries are really templates that were applied to the dataset, we have included the queries used in our benchmark [here](https://github.com/Quetzal-RDF/quetzal/wiki/DBpedia-Queries-for-DBpedia-3.7).    
