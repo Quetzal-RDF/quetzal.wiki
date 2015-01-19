@@ -64,3 +64,26 @@ Queries 2 and 9 in PostgreSQL do not seem to use the indexes present.  We are no
 
 #DBpedia.
 We used the [DBpedia SPARQL benchmark](http://iswc2011.semanticweb.org/fileadmin/iswc/Papers/Research_Paper/03/70310448.pdf) with the DBpedia 3.7 dataset.  Because the original queries are really templates that were applied to the dataset, we have included the queries used in our benchmark [here](https://github.com/Quetzal-RDF/quetzal/wiki/DBpedia-Queries-for-DBpedia-3.7).    
+
+| Query    |      DB2          |  PostgreSQL |
+|----------|------------------:|------------:|
+| Q1       |  19.33 (0.11)     |             |
+| Q2       |  35 (0.01)        |             |
+| Q3       | 2923.22 (1.07)   |             |
+| Q4       | 6.77 (0.26)     |             |
+| Q5       | 165 (4.33)   |             |
+| Q6       | 46424.4 (39.48)   |             |
+| Q7       | 22954.3 (8.89)    |             |
+| Q8       | 655642 (21084.8)  |             |
+| Q9       | 75844.8 (31.59)   |             |
+| Q10      | 420.33 (4.44)     |             |
+| Q11      | 41898.1 (245.04)  |             |
+| Q12      | 29.11 (0.04)      |             |
+| Q13      | 7309 (4.33)       |             |
+| Q14      | 71.44 (0.15)      |             |
+| Q15      | 115.77 (0.59)     |             |
+| Q16      | 16.33 (0.11)      |             |
+| Q17      |                 |              |
+| Q18      |                 |              |
+| Q19      |                 |              |
+| Q20      |                 |              |
