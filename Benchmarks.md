@@ -61,3 +61,6 @@ Queries 2 and 9 in PostgreSQL do not seem to use the indexes present.  We are no
 | Q12a     | 71.44 (0.15)      |             |
 | Q12b     | 115.77 (0.59)     |             |
 | Q12c     | 16.33 (0.11)      |             |
+
+#DBpedia.
+We used the [DBpedia SPARQL benchmark](http://iswc2011.semanticweb.org/fileadmin/iswc/Papers/Research_Paper/03/70310448.pdf) with the DBpedia 3.7 dataset.  Because the original queries are really templates that were applied to the dataset, we have included the queries used in our benchmark [here]().    
