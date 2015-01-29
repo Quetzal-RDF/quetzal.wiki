@@ -1,7 +1,16 @@
 # Getting Started with PostgreSQL
+## Set up Quetzal with Docker with Linux (recommended)
+* Install docker using package manager (instructions are available on the docker website).  The following instructions were tested on Ubuntu 14.10.
 
-## Set up Quetzal with Docker
-Instructions for use of the docker on non-Linux OSes (For Linux adapt using instructions from Docker):
+* Clone the code from the github repository.
+
+* ``cd ~/git/quetzal/com.ibm.research.quetzal.core/docker/baseImage``
+
+* Build the base docker image for the project:
+`sudo docker build --no-cache --rm -t "ibmresearch/quetzal" .``  What this step does is build a docker container with Ubuntu as the OS, pre-populated with the quetzal code, as cloned from the git repository (the Dockerfile in that directory contains the set of commands to build). The -rm option removes all intermediate images in the build process, -t refers to the tag given to the image so we can re-use it later, and --no-cache tells the system to build from scratch without consulting left over images.
+
+
+## Set up Quetzal with Docker on non-Linux OSes:
 
 * Install Vagrant, and VirtualBox.
 
@@ -13,12 +22,10 @@ Instructions for use of the docker on non-Linux OSes (For Linux adapt using inst
 
 * ssh into a vagrant VM with: ``vagrant ssh``
 
-* Copy your ssh keys for the github repository into sparqltosqlbase so it can be visible in your VM /vagrant folder, then move them into the /root/.ssh (you will need to create the .ssh directory in /root using: ``sudo mkdir /root/.ssh``. Then: ``cp /vagrant/id_rsa* /root/.ssh``
-
-``cd /vagrant/docker/baseImage``
+* ``cd /vagrant/docker/baseImage``
 
 * To build the base docker image (this will take a bit of time) for the project: 
-``sudo docker build --no-cache --rm -t "ibmresearch/quetzal"`` . What this step does is build a docker container with Ubuntu as the OS, pre-populated with the quetzal code, as cloned from the git repository (the Dockerfile in that directory contains the set of commands to build). The -rm option removes all intermediate images in the build process, -t refers to the tag given to the image so we can re-use it later, and --no-cache tells the system to build from scratch without consulting left over images.
+``sudo docker build --no-cache --rm -t "ibmresearch/quetzal" .`` . What this step does is build a docker container with Ubuntu as the OS, pre-populated with the quetzal code, as cloned from the git repository (the Dockerfile in that directory contains the set of commands to build). The -rm option removes all intermediate images in the build process, -t refers to the tag given to the image so we can re-use it later, and --no-cache tells the system to build from scratch without consulting left over images.
 
 ## Set up Quetzal Container for Loading into PostgreSQL with Docker
 * To load data, we need to build an image customized for loading data. ``cd /vagrant/docker/load``
