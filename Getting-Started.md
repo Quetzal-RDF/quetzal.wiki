@@ -7,7 +7,7 @@
 * ``cd ~/git/quetzal/com.ibm.research.quetzal.core/docker/baseImage``
 
 * Build the base docker image for the project:
-`sudo docker build --no-cache --rm -t "ibmresearch/quetzal" .``  What this step does is build a docker container with Ubuntu as the OS, pre-populated with the quetzal code, as cloned from the git repository (the Dockerfile in that directory contains the set of commands to build). The -rm option removes all intermediate images in the build process, -t refers to the tag given to the image so we can re-use it later, and --no-cache tells the system to build from scratch without consulting left over images.
+`sudo docker build --no-cache --rm -t "ibmresearch/quetzal" .``  What this step does is build a docker container with Ubuntu as the OS, pre-populated with the quetzal code, as cloned from the git repository. The -rm option removes all intermediate images in the build process, -t refers to the tag given to the image so we can re-use it later, and --no-cache tells the system to build from scratch without consulting left over images.  Base image now contains the built quetzal code.
 
 
 ## Set up Quetzal with Docker on non-Linux OSes:
