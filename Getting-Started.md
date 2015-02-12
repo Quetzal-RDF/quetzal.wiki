@@ -37,7 +37,7 @@ We currently support spark 1.1.1 (because we rely on a docker container for ubun
 
 * Copy the nt file you want to load into /tmp/test by: `cp test.nt /tmp/test.nt`
 
-* `sudo docker run -i -t -v /tmp/test:/tmp/test -e PASSWD=<password> ibmresearch/quetzal_spark /bin/bash`.  This step will now run the docker container, and log you in as a root user, and put you in a directory called /data.  The volume in the host machine `/tmp/test` is mapped to `/tmp/test` inside the container. 
+* `sudo docker run -i -t -v /tmp/test:/tmp/test -e PASSWD=<password> ibmresearch/quetzal_spark /bin/bash`.  This step will now run the docker container, and log you in as a root user, and put you in a directory called /data.  The volume in the host machine `/tmp/test` is mapped to `/tmp/test` inside the container. The password is passed in as an environment variable for the command line and used in connecting to the spark container.  Note we run everything as root because failure occur in thrift when you run as non-root.
 
 * `cp /tmp/test.nt /data` so the rest of the scripts can access the nt file to load.
 
