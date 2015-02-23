@@ -63,27 +63,27 @@ Queries 2 and 9 in PostgreSQL do not seem to use the indexes present.  We are no
 | Q12c     | 16.33 (0.11)      |      19.44 (0.19)       |
 
 #DBpedia.
-We used the [DBpedia SPARQL benchmark](http://iswc2011.semanticweb.org/fileadmin/iswc/Papers/Research_Paper/03/70310448.pdf) with the DBpedia 3.7 dataset.  Because the original queries are really templates that were applied to the dataset, we have included the queries used in our benchmark [here](https://github.com/Quetzal-RDF/quetzal/wiki/DBpedia-Queries-for-DBpedia-3.7).    
+We used the [DBpedia SPARQL benchmark](http://iswc2011.semanticweb.org/fileadmin/iswc/Papers/Research_Paper/03/70310448.pdf) with the DBpedia 3.7 dataset.  Because the original queries are really templates that were applied to the dataset, we have included the queries used in our benchmark [here](https://github.com/Quetzal-RDF/quetzal/wiki/DBpedia-Queries-for-DBpedia-3.7).  Note that the implementation of type casts was done differently from the SIGMOD 2013 paper -- here we use XML typecasting functions packaged in DB2 and PostgreSQL for greater generality across different backends.  There is worse performance on DB2 for some queries in this implementation because of type casts.  
 
 | Query    |      DB2          |  PostgreSQL |
 |----------|------------------:|------------:|
-| Q1       |  19.33 (0.11)     |             |
-| Q2       |  35 (0.01)        |             |
-| Q3       | 2923.22 (1.07)   |             |
-| Q4       | 6.77 (0.26)     |             |
-| Q5       | 165 (4.33)   |             |
-| Q6       | 3118.33 (7.11)   |             |
-| Q7       | 802.78 (4.93)    |             |
-| Q8       | 6713.56 (12.81)  |             |
-| Q9       | 80.22 (2.40)   |             |
-| Q10      | 34.11(1.04)     |             |
-| Q11      | 48.77 (1.59)  |             |
-| Q12      | 1479.33 (16.77)      |             |
-| Q13      | 125.66 (1.89)       |             |
-| Q14      | 55.89 (2.30)      |             |
-| Q15      | 42 (2)     |             |
-| Q16      | 26.22 (0.74)      |             |
-| Q17      | 2214 (16.67)           |              |
-| Q18      |   7940.67 (819.89)              |              |
-| Q19      |   46.55 (1.85)              |              |
-| Q20      |   349.56 (26.81)              |              |
+| Q1       |  22.11 (1.37)     |    19.88 (0.30)         |
+| Q2       |  41.44 (5.15)        |  80.22 (2.07)           |
+| Q3       | 2880.11 (1.62)   |    88.56 (1.52)         |
+| Q4       | 7 (0.33)     |      6.33 (0.44)       |
+| Q5       | 171.78 (5.93)   |    244.56 (7.85)         |
+| Q6       | 3186.22 (8.41)   |  35498.1 (20.70)           |
+| Q7       | 820.44 (3.48)    |    172.89 (4.63)         |
+| Q8       | 7993.67 (137.44)  | 13122 (28.67)            |
+| Q9       | 77.44 (2.81)   |   82.22 (2.74)          |
+| Q10      | 36.11 (1.04)     |   67.44 (4.15)       |
+| Q11      | 51.33 (1.78)  |    53 (1.33)         |
+| Q12      | 1484.67 (11.78)      |   79.66 (1.22)          |
+| Q13      | 439.88 (9.63)       | 19053.9 (91.63)            |
+| Q14      | 56.11 (2.37)      |   51.44 (1.81)          |
+| Q15      | 42.44 (1.48)     |       44.89 (1.96)      |
+| Q16      | 26.67 (0.11)      |       47.55 (0.52)      |
+| Q17      | 2230.89 (6.29)           |  1207.11 (9.30)            |
+| Q18      |   19521.8 (23.92)              | 2150.11 (7.37)             |
+| Q19      |   46.55 (1.85)              | 58.44 (0.81)             |
+| Q20      |   46.88 (0.37)              |    38 (1.67)          |
