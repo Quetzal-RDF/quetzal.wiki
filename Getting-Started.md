@@ -29,7 +29,7 @@ INSERT INTO kb_TOPKSTATS(TYPE , CNT)VALUES('nr_triples',5)`
 
 ### Running queries
 
- Once your dataset is loaded, you can run queries against that dataset from within the container.  Use the command `quetzal/com.ibm.research.quetzal.core/run-dir.sh <test dir>`, where `<test dir>` denotes a directory with files that are .sparql files containing queries to run.
+ Once your dataset is loaded, you can run queries against that dataset from within the container.  Use the command `quetzal/com.ibm.research.quetzal.core/scripts/run-dir.sh <test dir>`, where `<test dir>` denotes a directory with files that are .sparql files containing queries to run.
  
 ## For a spark docker container:
 We currently support spark 1.1.1 (because we rely on a docker container for ubuntu).
