@@ -1,12 +1,12 @@
 # Getting Started
 
 Set up Quetzal with Docker with Linux (recommended)
-* Install docker using package manager (instructions are available on the docker website).  The following instructions were tested on Ubuntu 14.10.
+* Install docker using a package manager (instructions are available on the docker website).  The following instructions were tested on Ubuntu 14.10.
 
 * Clone the code from the github repository.
 
 
-## For a postgresql docker container:
+## For loading into a postgresql docker container:
 * ``cd ~/git/quetzal/com.ibm.research.quetzal.core/docker/postgresql``
 
 * Build the base docker image for the project:
@@ -26,12 +26,8 @@ You should see output like:
 INSERT INTO kb_TOPKSTATS(TYPE , CNT)VALUES('nr_triples',5)`
 
 * Your dataset is now loaded.
-
-### Running queries
-
- Once your dataset is loaded, you can run queries against that dataset from within the container.  Use the command `quetzal/com.ibm.research.quetzal.core/scripts/run-dir.sh <test dir>`, where `<test dir>` denotes a directory with files that are .sparql files containing queries to run.
  
-## For a spark docker container:
+## For loading into a spark docker container:
 We currently support spark 1.1.1 (because we rely on a docker container for ubuntu).
 
 * ``cd ~/git/quetzal/com.ibm.research.quetzal.core/docker/spark``
@@ -60,3 +56,6 @@ INSERT INTO kb_TOPKSTATS(TYPE , CNT)VALUES('nr_triples',5)`
 
 * Type any sql command, example: `show tables;`
 
+### Running queries
+
+ Once your dataset is loaded, you can run queries against that dataset from within the container.  Use the command `quetzal/com.ibm.research.quetzal.core/scripts/run-dir.sh <test dir>`, where `<test dir>` denotes a directory with files that are .sparql files containing queries to run.
