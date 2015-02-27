@@ -12,11 +12,11 @@ Set up Quetzal with Docker with Linux (recommended)
 * Build the base docker image for the project:
 `sudo docker build --no-cache --rm -t "ibmresearch/quetzal_postgres" .``  What this step does is build a docker container with Ubuntu as the OS, pre-populated with the quetzal code, as cloned from the git repository, and the postgreSQL server and client code installed. The -rm option removes all intermediate images in the build process, -t refers to the tag given to the image so we can re-use it later, and --no-cache tells the system to build from scratch without consulting left over images.
 
-* Copy the nt file you want to load into /tmp/test by: `cp test.nt /tmp/test.nt`
+* Copy the nt file you want to load into /tmp/test/ by: `cp test.nt /tmp/test/test.nt`
 
 * `sudo docker run -i -t -v /tmp/test:/tmp/test ibmresearch/quetzal_postgres /bin/bash`.  This step will now run the docker container, and log you in as a postgres user, and put you in a directory called /data.  The volume in the host machine `/tmp/test` is mapped to `/tmp/test` inside the container. 
 
-* `cp /tmp/test.nt /data` so the rest of the scripts can access the nt file to load.
+* `cp /tmp/test/test.nt /data` so the rest of the scripts can access the nt file to load.
 
 *  `bash quetzal/com.ibm.research.quetzal.core/docker/postgresql/runLoadPostgres.sh`
 
@@ -35,11 +35,11 @@ We currently support spark 1.1.1 (because we rely on a docker container for ubun
 * Build the base docker image for the project:
 `sudo docker build --no-cache --rm -t "ibmresearch/quetzal_spark" .`  What this step does is build a docker container with Ubuntu as the OS, pre-populated with the quetzal code, as cloned from the git repository, and the spark server and hive client code installed. The -rm option removes all intermediate images in the build process, -t refers to the tag given to the image so we can re-use it later, and --no-cache tells the system to build from scratch without consulting left over images.
 
-* Copy the nt file you want to load into /tmp/test by: `cp test.nt /tmp/test.nt`
+* Copy the nt file you want to load into /tmp/test by: `cp test.nt /tmp/test/test.nt`
 
 * `sudo docker run -i -t -v /tmp/test:/tmp/test -e PASSWD=<password> ibmresearch/quetzal_spark /bin/bash`.  This step will now run the docker container, and log you in as a root user, and put you in a directory called /data.  The volume in the host machine `/tmp/test` is mapped to `/tmp/test` inside the container. The password is passed in as an environment variable for the command line and used in connecting to the spark container.  Note we run everything as root because failure occur in thrift when you run as non-root.
 
-* `cp /tmp/test.nt /data` so the rest of the scripts can access the nt file to load.
+* `cp /tmp/test/test.nt /data` so the rest of the scripts can access the nt file to load.
 
 *  `bash quetzal/com.ibm.research.quetzal.core/docker/spark/runLoadSpark.sh`
 
@@ -55,6 +55,17 @@ INSERT INTO kb_TOPKSTATS(TYPE , CNT)VALUES('nr_triples',5)`
 * At the beeline command, type: `!connect jdbc:hive2://localhost:10000 root <password>;`
 
 * Type any sql command, example: `show tables;`
+
+## For loading into a DB2 docker container:
+* `cd ~/git/quetzal/com.ibm.research.quetzal.core/docker/db2`
+* Copy the installer for the DB2 Server to: `cp <pathToDb2ServerTarBall> .`
+* `sudo bash ./createDockerImage.sh DB2_Svr_10.5.0.3_Linux_x86-64.tar.gz`.  This will create a docker image for the DB2 server install, a second docker image that contains the instance for db2inst1, and a data only container for the actual data that db2 writes to (see the docker documentation for data only containers).  All of the scripting here relies on [https://github.com/bryantsai/db2-docker](https://github.com/bryantsai/db2-docker).  The last step generates a quetzal specific image, which contains the quetzal code.
+* `sudo docker run --privileged=true -it -P --volumes-from=db2_data_1 -v /tmp/test:/tmp/test --hostname=db2_inst_1 --name=db2_inst_1 ibmresearch/quetzal-db2 /bin/bash`.  This step will log you into the quetzal container as root.  
+* `cp /tmp/test/test.nt /data` so the rest of the scripts can access the nt file to load.
+
+
+
+ 
 
 ### Running queries
 
