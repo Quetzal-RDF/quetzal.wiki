@@ -73,6 +73,6 @@ You should see output like:
 INSERT INTO kb_TOPKSTATS(TYPE , CNT)VALUES('nr_triples',5)`
 
 * Your dataset is now loaded.
-### Running queries
+## Running queries
 
  Once your dataset is loaded, you can run queries against that dataset from within the container.  Use the command `quetzal/com.ibm.research.quetzal.core/scripts/run-dir.sh <test dir>`, where `<test dir>` denotes a directory with files that are .sparql files containing queries to run.
