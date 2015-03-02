@@ -67,7 +67,12 @@ INSERT INTO kb_TOPKSTATS(TYPE , CNT)VALUES('nr_triples',5)`
 * `cp /tmp/test/test.nt /data` so the rest of the scripts can access the nt file to load.
 * `cp /tmp/test/db2jcc4.jar /data/quetzal/com.ibm.research.quetzal.core/target/lib/`
 * `bash /data/quetzal/com.ibm.research.quetzal.core/docker/db2/runLoadDB2.sh` to launch the load script which will start DB2, create a new database called quetzal, load the nt file called test.nt into a knowledge base called kb.
+You should see output like:
 
+`INSERT INTO kb_TOPKSTATS(TYPE, GRAPH , CNT)select 'graph',gid,count(*) as COUNT  from quetzal.kb_DS group by GID having count(*) > 100000 order by  count(*) fetch first 5000 rows only
+INSERT INTO kb_TOPKSTATS(TYPE , CNT)VALUES('nr_triples',5)`
+
+* Your dataset is now loaded.
 ### Running queries
 
  Once your dataset is loaded, you can run queries against that dataset from within the container.  Use the command `quetzal/com.ibm.research.quetzal.core/scripts/run-dir.sh <test dir>`, where `<test dir>` denotes a directory with files that are .sparql files containing queries to run.
