@@ -22,8 +22,8 @@ Edited the following settings in postgresql.conf:
 
 ##Spark configuration
 Edited the following in SPARK_HOME/conf/spark-env.sh
-export SPARK_EXECUTOR_MEMORY=50G
-export SPARK_WORKER_MEMORY=50G
+* export SPARK_EXECUTOR_MEMORY=50G
+* export SPARK_WORKER_MEMORY=50G
 
 ** Note all tables are declared as Hive tables using the plain text file format.  The fixed costs for querying we observe here might be high due to that fact.  It may be the case that a Parquet or ORCFile compression will be more helpful in reducing fixed costs.  It is also unclear if hive settings such as predicate pushdown can help.  The numbers here provide a useful baseline measurement.
 
