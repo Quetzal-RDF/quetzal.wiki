@@ -23,20 +23,20 @@ Edited the following settings in postgresql.conf:
 #LUBM 100M
 LUBM is a benchmark designed to test OWL reasoners, and tests whether systems can perform OWL-DL reasoning.  Because the Quetzal libraries support only the OWL-QL profile, we *expanded* the LUBM queries using the ontology.  Queries can be found [here](https://github.com/Quetzal-RDF/quetzal/wiki/LUBM-Queries).  The table below shows query performance in milliseconds averaged across 10 runs of the query (the first run is discarded, mean times are computed for the remaining 9 runs).  Both systems (DB2 and PostgreSQL were given the opportunity to 'self tune' by warm up runs prior to this measurement.  Standard deviations are in parentheses.
 
-| Query    |      DB2          |  PostgreSQL |
-|----------|------------------:|------------:|
-| Q1       |  32.89 (0.63)     |   41.67 (0.89)          |
-| Q2       |  5612.44 (475.15) |  113917 (36.26)           |
-| Q3       | 23 (0)            |   24.55 (0.18)          |
-| Q4       | 1152.78 (17.92)   |   179.11 (4.37)          |
-| Q5       |  63.11 (1.04)     |     62.67 (1.22)        |
-| Q6       |  20447.9 (10.96)|      41203.3 (183.11)       |
-| Q7       | 32.11 (0.37)      |   38.33 (0.44)          |
-| Q8       | 337.44 (0.52)     |   3628.44 (4.48)          |
-| Q9       | 6721.56 (56.81)     |  156218 (148.59)           |
-| Q10      | 23.66 (0.22)      |    24.89 (0.30)         |
-| Q13      | 77.55 (1.52)      |    71.56 (2.19)        |
-| Q14      | 8300 (103) |     26107.2 (617.07)        |
+| Query    |      DB2          |  PostgreSQL | Spark |
+|----------|------------------:|------------:|-------------:|
+| Q1       |  32.89 (0.63)     |   41.67 (0.89)          | 29481.3 (105.89) |
+| Q2       |  5612.44 (475.15) |  113917 (36.26)           | 41324 (172.66) |
+| Q3       | 23 (0)            |   24.55 (0.18)          | 17840 (305.66) |
+| Q4       | 1152.78 (17.92)   |   179.11 (4.37)          | 154509 (1828.59) |
+| Q5       |  63.11 (1.04)     |     62.67 (1.22)        | 33745.1 (247.04) |
+| Q6       |  20447.9 (10.96)|      41203.3 (183.11)       | 100533 (1568.04) |
+| Q7       | 32.11 (0.37)      |   38.33 (0.44)          | 31371.4 (426.815) |
+| Q8       | 337.44 (0.52)     |   3628.44 (4.48)          | 177521 (2236.41) |
+| Q9       | 6721.56 (56.81)     |  156218 (148.59)           | 60044.9 (491.96) |
+| Q10      | 23.66 (0.22)      |    24.89 (0.30)         | 18502.8 (327.26) |
+| Q13      | 77.55 (1.52)      |    71.56 (2.19)        | 45479.8 (1170.59) |
+| Q14      | 8300 (103) |     26107.2 (617.07)        | 45727.6 (178.52) |
 
 Queries 2 and 9 in PostgreSQL do not seem to use the indexes present.  We are not experts in PostgreSQL tuning, but we did try very hard to have the query optimizer pick up the indexes, unsuccessfully.  If there are any PostgreSQL experts out there who see an obvious problem with these queries please let us know.
 
