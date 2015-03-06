@@ -20,6 +20,13 @@ Edited the following settings in postgresql.conf:
 * seq_page_cost = 1.0                     # measured on an arbitrary scale
 * random_page_cost = 1                    # same scale as above
 
+##Spark configuration
+Edited the following in SPARK_HOME/conf/spark-env.sh
+export SPARK_EXECUTOR_MEMORY=50G
+export SPARK_WORKER_MEMORY=50G
+
+** Note all tables are declared as Hive tables using the plain text file format.  The fixed costs for querying we observe here might be high due to that fact.  It may be the case that a Parquet or ORCFile compression will be more helpful in reducing fixed costs.  It is also unclear if hive settings such as predicate pushdown can help.  The numbers here provide a useful baseline measurement.
+
 #LUBM 100M
 LUBM is a benchmark designed to test OWL reasoners, and tests whether systems can perform OWL-DL reasoning.  Because the Quetzal libraries support only the OWL-QL profile, we *expanded* the LUBM queries using the ontology.  Queries can be found [here](https://github.com/Quetzal-RDF/quetzal/wiki/LUBM-Queries).  The table below shows query performance in milliseconds averaged across 10 runs of the query (the first run is discarded, mean times are computed for the remaining 9 runs).  Both systems (DB2 and PostgreSQL were given the opportunity to 'self tune' by warm up runs prior to this measurement.  Standard deviations are in parentheses.
 
