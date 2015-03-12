@@ -59,15 +59,15 @@ Queries 2 and 9 in PostgreSQL do not seem to use the indexes present.  We are no
 | Q3c      | 4471.56 (27.81)   |   61915.2 (30.41)          | 20199.6 (313.82) |
 | Q5a      | 46961.2 (75.74)   |   Timeout          | 191505 (2264.67) |
 | Q5b      | 23263.7 (44.89)    |   713639 (44.48)          | 168310 (1425.78) |
-| Q6       | 688255 (9324.52)  |     1.095e+06 (214.48)        |
-| Q7       | 71609.2 (952.41)   |    Timeout         |
-| Q8       | 431.67 (4.11)     |  9174.89 (9.30)           |
-| Q9       | 42361.3 (190.22)  |   Timeout          |
-| Q10      | 31 (0.67)      |    11094.2 (14.07)         |
-| Q11      | 7381 (4)       |   17418.4 (177.52)          |
-| Q12a     | 74.22 (0.41)      |       14854.8 (83.59)      |
-| Q12b     | 120.33 (1.78)     |   187.44 (2.15)          |
-| Q12c     | 16.55 (0.19)      |      25.89 (0.96)       |
+| Q6       | 688255 (9324.52)  |     1.095e+06 (214.48)        | - |
+| Q7       | 71609.2 (952.41)   |    Timeout         | 793350 | 596.56 |
+| Q8       | 431.67 (4.11)     |  9174.89 (9.30)           | 188215 | 5209.15 |
+| Q9       | 42361.3 (190.22)  |   Timeout          | 578510 | 1438.78 |
+| Q10      | 31 (0.67)      |    11094.2 (14.07)         | 133495 (4749.04) |
+| Q11      | 7381 (4)       |   17418.4 (177.52)          | - |
+| Q12a     | 74.22 (0.41)      |       14854.8 (83.59)      | 220484 (4512.15) |
+| Q12b     | 120.33 (1.78)     |   187.44 (2.15)          | 175138 (4946.52) |
+| Q12c     | 16.55 (0.19)      |      25.89 (0.96)       | 21438.7 (2455.56) |
 
 #DBpedia.
 We used the [DBpedia SPARQL benchmark](http://iswc2011.semanticweb.org/fileadmin/iswc/Papers/Research_Paper/03/70310448.pdf) with the DBpedia 3.7 dataset.  Because the original queries are really templates that were applied to the dataset, we have included the queries used in our benchmark [here](https://github.com/Quetzal-RDF/quetzal/wiki/DBpedia-Queries-for-DBpedia-3.7).  Note that the implementation of type casts was done differently from the SIGMOD 2013 paper -- here we use XML typecasting functions packaged in DB2 and PostgreSQL for greater generality across different backends.  There is worse performance on DB2 for some queries in this implementation because of type casts.  
