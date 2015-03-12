@@ -50,15 +50,15 @@ Queries 2 and 9 in PostgreSQL do not seem to use the indexes present.  We are no
 #SP2B 100M
 [SP2B](http://www2.informatik.uni-freiburg.de/~mschmidt/docs/sp2b.pdf) is a benchmark about DBLP authors, articles and journals.  We used the benchmark as is, but Q4 requires a cross product which simply does not work for any system, as we describe in [SIGMOD 2013](https://cs.uwaterloo.ca/~gweddell/cs848/papers/Bornea.pdf).  Timeout was set in Postgresql on the connection to 20 minutes.  SP2B is a complex benchmark requiring the manipulation of very large temp tables.  Again, Postgresql's performance is poor on these queries but that may be a less optimal configuration for Postgresql.  Any suggestions on how to improve its performance are appreciated.  
 
-| Query    |      DB2          |  PostgreSQL |
-|----------|------------------:|------------:|
-| Q1       |  37.67 (0.56)     |   52.22 (1.74)          |
-| Q2       |  140469 (126.30)  |  462350 (1464.7)           |
-| Q3a      | 2277.11 (50.30)   |  66134.2 (66.59)           |
-| Q3b      | 381 (7.67)     |  62195.2 (113.93)           |
-| Q3c      | 4471.56 (27.81)   |   61915.2 (30.41)          |
-| Q5a      | 46961.2 (75.74)   |   Timeout          |
-| Q5b      | 23263.7 (44.89)    |   713639 (44.48)          |
+| Query    |      DB2          |  PostgreSQL | Spark |
+|----------|------------------:|------------:|------------------:|
+| Q1       |  37.67 (0.56)     |   52.22 (1.74)          | 34143.7 (3528.56) |
+| Q2       |  140469 (126.30)  |  462350 (1464.7)           | -
+| Q3a      | 2277.11 (50.30)   |  66134.2 (66.59)           | 34636.4 (640.48) |
+| Q3b      | 381 (7.67)     |  62195.2 (113.93)           | 17890.7 (974.89) |
+| Q3c      | 4471.56 (27.81)   |   61915.2 (30.41)          | 20199.6 (313.82) |
+| Q5a      | 46961.2 (75.74)   |   Timeout          | 191505 (2264.67) |
+| Q5b      | 23263.7 (44.89)    |   713639 (44.48)          | 168310 (1425.78) |
 | Q6       | 688255 (9324.52)  |     1.095e+06 (214.48)        |
 | Q7       | 71609.2 (952.41)   |    Timeout         |
 | Q8       | 431.67 (4.11)     |  9174.89 (9.30)           |
