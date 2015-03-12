@@ -2,7 +2,7 @@
 132 G RAM, 64 core machine, 5 TB SSD drive.
 
 #Software settings
-## DB2 configuration
+## DB2 configuration (Version: DB2 10.5.1)
 * Intraparallelism was turned on (INTRA_PARALLEL = Yes in DBM CFG)
 * Degree of parallelism set to ANY (DFT_DEGREE = ANY in DB CFG)
 * Default query optimization class set to 7 (DFT_QUERYOPT = 7 in DB CFG)
@@ -13,14 +13,15 @@ Known problems and workarounds:
 * DB2 has a self tuning feature to automatically adjust its resource usage based on the machine characteristics and workloads.  This works well, but the system needs several runs with a query workload before it performs well.
 * DB2 has a known problem with statistics for URIs that are longer than 32 characters.  URIs are long, and the statistics used by the optimizer get very confused when the URIs are truncated to 32 characters.  We have typically reversed URIs (and their subsequent queries) to work around this problem.
 
-##PostgreSQL configuration
+##PostgreSQL configuration (Version 9.3.5)
 Edited the following settings in postgresql.conf:
 
 * effective_cache_size = 96GB
 * seq_page_cost = 1.0                     # measured on an arbitrary scale
 * random_page_cost = 1                    # same scale as above
 
-##Spark configuration
+##Spark configuration (Version 1.2.1)
+Note: the code in Quetzal still supports 1.1.1 and not 1.2.1 -- code will be updated once docker support can be provided
 Edited the following in SPARK_HOME/conf/spark-env.sh
 * export SPARK_EXECUTOR_MEMORY=50G
 * export SPARK_WORKER_MEMORY=50G
