@@ -76,3 +76,6 @@ INSERT INTO kb_TOPKSTATS(TYPE , CNT)VALUES('nr_triples',5)`
 ## Running queries
 
  Once your dataset is loaded, you can run queries against that dataset from within the container.  Use the command `quetzal/com.ibm.research.quetzal.core/scripts/run-dir.sh <test dir>`, where `<test dir>` denotes a directory with files that are .sparql files containing queries to run.
+
+## Performance considerations when running docker containers
+There is a nice report of running database workloads on Linux containers, contrasted with performance on VMs (see [here](http://domino.research.ibm.com/library/cyberdig.nsf/papers/0929052195DD819C85257D2300681E7B/$File/rc25482.pdf)).  To run databases with minimal performance degradation, use data only containers.  The DB2 Docker file actually uses this technique (DB2 won't even start if its running on AUFS).  For PostgreSQL and Spark, there is an extra step of using data only container volumes for key data directories (e.g., the location of data files as specified by PGDATA and HDFS for Spark).  
