@@ -1,0 +1,5 @@
+* Building an efficient RDF store over a relational database [(see here)](http://dl.acm.org/citation.cfm?id=2463718).  This is the primary paper for the Quetzal code.
+
+* An Offline Optimal SPARQL Query Planning Approach to Evaluate Online Heuristic Planners [(see here)](An Offline Optimal SPARQL Query Planning Approach to Evaluate Online Heuristic Planners).  This paper examines the effectiveness of greedy planning heuristics implemented in Quetzal and compares it with the optimal.
+
+* SQLGraph: An Efficient Relational-Based Property Graph Store [(see here)](http://static.googleusercontent.com/media/research.google.com/en/us/pubs/archive/43287.pdf).  This paper (accepted for SIGMOD 2015) extends the ideas in the SIGMOD 2013 paper to so-called property graphs, and a different graph traversal language called Gremlin.  Note, the quetzal code base does not contain that code.
