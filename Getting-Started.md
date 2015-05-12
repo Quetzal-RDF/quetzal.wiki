@@ -66,6 +66,12 @@ INSERT INTO kb_TOPKSTATS(TYPE , CNT)VALUES('nr_triples',5)`
 * `su - db2inst1` to switch to db2inst1 as a user
 * `cp /tmp/test/test.nt /data` so the rest of the scripts can access the nt file to load.
 * `cp /tmp/test/db2jcc4.jar /data/quetzal/com.ibm.research.quetzal.core/target/lib/`
+* For datasets with hundreds of properties, edit the /data/quetzal/com.ibm.research.quetzal.core/docker/db2/runLoadDB2.sh load script as follows.  Comment
+`#db2 "CREATE DATABASE QUETZAL"`
+
+And uncomment:
+`db2 "CREATE DATABASE QUETZAL PAGESIZE 32 K"`
+
 * `bash /data/quetzal/com.ibm.research.quetzal.core/docker/db2/runLoadDB2.sh` to launch the load script which will start DB2, create a new database called quetzal, load the nt file called test.nt into a knowledge base called kb.
 You should see output like:
 
