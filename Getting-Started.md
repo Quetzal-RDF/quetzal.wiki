@@ -3,7 +3,7 @@
 Set up Quetzal with Docker with Linux (recommended)
 * Install docker using a package manager (instructions are available on the docker website).  The following instructions were tested on Ubuntu 14.10.
 
-* Clone the code from the github repository.
+* Clone the code from the github repository.  **Please use the latest Maven and JDK 1.7 (JRE is not sufficient).  JDK 8 will not work **
 
 
 ## For loading into a postgresql docker container:
