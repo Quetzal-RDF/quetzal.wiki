@@ -85,3 +85,7 @@ INSERT INTO kb_TOPKSTATS(TYPE , CNT)VALUES('nr_triples',5)`
 
 ## Performance considerations when running docker containers
 There is a nice report of running database workloads on Linux containers, contrasted with performance on VMs (see [here](http://domino.research.ibm.com/library/cyberdig.nsf/papers/0929052195DD819C85257D2300681E7B/$File/rc25482.pdf)).  To run databases with minimal performance degradation, use data only containers.  The DB2 Docker file actually uses this technique (DB2 won't even start if its running on AUFS).  For PostgreSQL and Spark, there is an extra step of using data only container volumes for key data directories (e.g., the location of data files as specified by PGDATA and HDFS for Spark).  
+
+## Removing running docker containers
+* `sudo docker ps -a` lists running containers.  In general, if you want to start over and clean up anything from quetzal, remove `sudo docker rm -v db2_inst_1` (after `sudo docker stop db2_inst_1` if the container is still running) to remove the running db2instance and `sudo docker rm -v db2_inst_data_1` to remove the data volumes that the instance uses.  Ensure nothing is running with `sudo docker ps -a`.
+* If you want to create the docker images afresh because the code has changed in github, then `sudo docker images` to list all images.  Remove all images related to quetzal: `sudo docker rmi ibmresearch/quetzal-db2`, `sudo docker rmi bryantsai/db2-server`, `sudo docker rmi bryantsai/db2-server:db2_inst_1`.
