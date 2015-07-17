@@ -7,5 +7,7 @@
 * Power up the machine.  You will be able to see the shared folder under `/media/sf_quetzalRDF`.  You need to `sudo adduser <your user id> vboxsf`. If you do not see anything in that folder, try installing `sudo apt-get install virtualbox-guest-dkms` to get the directory to show up.
 * Now get spark through docker using instructions at: https://github.com/sequenceiq/docker-spark.  You need to issue just the following commands:
 1. `sudo docker pull sequenceiq/spark:1.4.0`
-2. `sudo docker run -it -p 8088:8088 -p 8042:8042 -h sandbox sequenceiq/spark:1.4.0 bash`.  This command will put you in the spark container with a bash command. Type `jps` to ensure that you have the NodeManager, SecondaryNameNode, NameNode, DataNode, ResourceManager etc created properly.  **This step does not work properly in ubuntu 14.**
+2. `sudo docker run -it -p 10000:10000 -e PASSWD=<passwd> -h sandbox sequenceiq/spark:1.4.0 bash`.  This command will put you in the spark container with a bash command. Type `jps` to ensure that you have the NodeManager, SecondaryNameNode, NameNode, DataNode, ResourceManager etc created properly.  **This step does not work properly in ubuntu 14.**
+3. `/usr/local/spark/sbin/start-thriftserver.sh` to start the thrift server.  You can run: `until netstat -anlp | grep 10000; do sleep 10; done` to ensure that Hive's thrift server interface has started and is running on port 10000.
+
   
