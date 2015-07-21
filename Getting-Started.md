@@ -12,7 +12,7 @@ Set up Quetzal with Docker with Linux (recommended)
 * Build the base docker image for the project:
 `sudo docker build --no-cache --rm -t "ibmresearch/quetzal_postgres" .``  What this step does is build a docker container with Ubuntu as the OS, pre-populated with the quetzal code, as cloned from the git repository, and the postgreSQL server and client code installed. The -rm option removes all intermediate images in the build process, -t refers to the tag given to the image so we can re-use it later, and --no-cache tells the system to build from scratch without consulting left over images.
 
-* Copy the nt file you want to load into /tmp/test/ by: `cp test.nt /tmp/test/test.nt`
+* Copy the nt file you want to load into /tmp/test/ by: `cp test.nt /tmp/test/test.nt`.  A sample nt file is provided for testing in `quetzal/com.ibm.research.quetzal.core/docker/test.nt`.
 
 * `sudo docker run -i -t -v /tmp/test:/tmp/test ibmresearch/quetzal_postgres /bin/bash`.  This step will now run the docker container, and log you in as a postgres user, and put you in a directory called /data.  The volume in the host machine `/tmp/test` is mapped to `/tmp/test` inside the container. 
 
@@ -26,7 +26,9 @@ You should see output like:
 INSERT INTO kb_TOPKSTATS(TYPE , CNT)VALUES('nr_triples',5)`
 
 * Your dataset is now loaded.
- 
+
+* To run queries run `bash quetzal/com.ibm.research.quetzal.core/docker/postgresql/run-dir.sh <query-dir>`.  A sample set of queries is provided in `quetzal/com.ibm.research.quetzal.core/docker/queries`.
+
 ## For loading into a spark docker container:
 We currently support spark 1.1.1 (because we rely on a docker container for ubuntu).
 
@@ -35,7 +37,7 @@ We currently support spark 1.1.1 (because we rely on a docker container for ubun
 * Build the base docker image for the project:
 `sudo docker build --no-cache --rm -t "ibmresearch/quetzal_spark" .`  What this step does is build a docker container with Ubuntu as the OS, pre-populated with the quetzal code, as cloned from the git repository, and the spark server and hive client code installed. The -rm option removes all intermediate images in the build process, -t refers to the tag given to the image so we can re-use it later, and --no-cache tells the system to build from scratch without consulting left over images.
 
-* Copy the nt file you want to load into /tmp/test by: `cp test.nt /tmp/test/test.nt`
+* Copy the nt file you want to load into /tmp/test by: `cp test.nt /tmp/test/test.nt`.  A sample nt file is provided for testing in `quetzal/com.ibm.research.quetzal.core/docker/test.nt`.
 
 * `sudo docker run -i -t -v /tmp/test:/tmp/test -e PASSWD=<password> ibmresearch/quetzal_spark /bin/bash`.  This step will now run the docker container, and log you in as a root user, and put you in a directory called /data.  The volume in the host machine `/tmp/test` is mapped to `/tmp/test` inside the container. The password is passed in as an environment variable for the command line and used in connecting to the spark container.  Note we run everything as root because failure occur in thrift when you run as non-root.
 
@@ -56,12 +58,14 @@ INSERT INTO kb_TOPKSTATS(TYPE , CNT)VALUES('nr_triples',5)`
 
 * Type any sql command, example: `show tables;`
 
+* To run queries run `bash quetzal/com.ibm.research.quetzal.core/docker/spark/run-dir.sh <query-dir>`.  A sample set of queries is provided in `quetzal/com.ibm.research.quetzal.core/docker/queries`.
+
 ## For loading into a DB2 docker container:
 * `cd ~/git/quetzal/com.ibm.research.quetzal.core/docker/db2`
 * Copy the installer for the DB2 Server to: `cp <pathToDb2ServerTarBall> .`
 * `sudo bash ./createDockerImage.sh DB2_Svr_10.5.0.3_Linux_x86-64.tar.gz`.  This will create a docker image for the DB2 server install, a second docker image that contains the instance for db2inst1, and a data only container for the actual data that db2 writes to (see the docker documentation for data only containers).  All of the scripting here relies on [https://github.com/bryantsai/db2-docker](https://github.com/bryantsai/db2-docker).  The last step generates a quetzal specific image, which contains the quetzal code.
 * Copy the DB2 JDBC driver to /tmp/test by: `cp <path to jdbc driver> /tmp/test`
-* Copy the nt file you want to load into /tmp/test/ by: `cp test.nt /tmp/test/test.nt`
+* Copy the nt file you want to load into /tmp/test/ by: `cp test.nt /tmp/test/test.nt`.  A sample nt file is provided for testing in `quetzal/com.ibm.research.quetzal.core/docker/test.nt`.
 * `sudo docker run --privileged=true -it -P --volumes-from=db2_data_1 -v /tmp/test:/tmp/test --hostname=db2_inst_1 --name=db2_inst_1 ibmresearch/quetzal-db2 /bin/bash`.  This step will log you into the quetzal container as root.  
 * `su - db2inst1` to switch to db2inst1 as a user
 * `cp /tmp/test/test.nt /data` so the rest of the scripts can access the nt file to load.
@@ -79,9 +83,12 @@ You should see output like:
 INSERT INTO kb_TOPKSTATS(TYPE , CNT)VALUES('nr_triples',5)`
 
 * Your dataset is now loaded.
+
+* To run queries run `bash quetzal/com.ibm.research.quetzal.core/docker/db2/run-dir.sh <query-dir>`.  A sample set of queries is provided in `quetzal/com.ibm.research.quetzal.core/docker/queries`.
+
 ## Running queries
 
- Once your dataset is loaded, you can run queries against that dataset from within the container.  Use the command `quetzal/com.ibm.research.quetzal.core/scripts/run-dir.sh <test dir>`, where `<test dir>` denotes a directory with files that are .sparql files containing queries to run.
+ Once your dataset is loaded, you can run queries against that dataset from within the container.  Use the command `quetzal/com.ibm.research.quetzal.core/docker/<dbbackend-engine>/run-dir.sh <test dir>`, where `<test dir>` denotes a directory with files that are .sparql files containing queries to run, and <dbbackend-engine> refers to db2, postgresql or spark.
 
 ## Performance considerations when running docker containers
 There is a nice report of running database workloads on Linux containers, contrasted with performance on VMs (see [here](http://domino.research.ibm.com/library/cyberdig.nsf/papers/0929052195DD819C85257D2300681E7B/$File/rc25482.pdf)).  To run databases with minimal performance degradation, use data only containers.  The DB2 Docker file actually uses this technique (DB2 won't even start if its running on AUFS).  For PostgreSQL and Spark, there is an extra step of using data only container volumes for key data directories (e.g., the location of data files as specified by PGDATA and HDFS for Spark).  
