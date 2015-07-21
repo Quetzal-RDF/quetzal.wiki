@@ -77,6 +77,8 @@ INSERT INTO kb_TOPKSTATS(TYPE , CNT)VALUES('nr_triples',5)`
 And uncomment:
 `db2 "CREATE DATABASE QUETZAL PAGESIZE 32 K"`
 
+* Make sure the current directory is /data: cd /data
+
 * `bash /data/quetzal/com.ibm.research.quetzal.core/docker/db2/runLoadDB2.sh` to launch the load script which will start DB2, create a new database called quetzal, load the nt file called test.nt into a knowledge base called kb.
 You should see output like:
 
