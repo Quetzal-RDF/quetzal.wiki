@@ -64,6 +64,7 @@ INSERT INTO kb_TOPKSTATS(TYPE , CNT)VALUES('nr_triples',5)`
 * `cd ~/git/quetzal/com.ibm.research.quetzal.core/docker/db2`
 * Copy the installer for the DB2 Server to: `cp <pathToDb2ServerTarBall> .`
 * `sudo bash ./createDockerImage.sh DB2_Svr_10.5.0.3_Linux_x86-64.tar.gz`.  This will create a docker image for the DB2 server install, a second docker image that contains the instance for db2inst1, and a data only container for the actual data that db2 writes to (see the docker documentation for data only containers).  All of the scripting here relies on [https://github.com/bryantsai/db2-docker](https://github.com/bryantsai/db2-docker).  The last step generates a quetzal specific image, which contains the quetzal code.
+* Create the directory /tmp/test: mkdir /tmp/test
 * Copy the DB2 JDBC driver to /tmp/test by: `cp <path to jdbc driver> /tmp/test`
 * Copy the nt file you want to load into /tmp/test/ by: `cp test.nt /tmp/test/test.nt`.  A sample nt file is provided for testing in `quetzal/com.ibm.research.quetzal.core/docker/test.nt`.
 * `sudo docker run --privileged=true -it -P --volumes-from=db2_data_1 -v /tmp/test:/tmp/test --hostname=db2_inst_1 --name=db2_inst_1 ibmresearch/quetzal-db2 /bin/bash`.  This step will log you into the quetzal container as root.  
