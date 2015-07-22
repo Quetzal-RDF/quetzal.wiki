@@ -20,6 +20,8 @@ Set up Quetzal with Docker with Linux (recommended)
 
 * `cp /tmp/test/test.nt /data` so the rest of the scripts can access the nt file to load.
 
+* Make sure the current directory is /data: `cd /data`
+
 *  `bash quetzal/com.ibm.research.quetzal.core/docker/postgresql/runLoadPostgres.sh`
 
 You should see output like:
