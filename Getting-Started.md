@@ -101,3 +101,16 @@ There is a nice report of running database workloads on Linux containers, contra
 ## Removing running docker containers
 * `sudo docker ps -a` lists running containers.  In general, if you want to start over and clean up anything from quetzal, remove `sudo docker rm -v db2_inst_1` (after `sudo docker stop db2_inst_1` if the container is still running) to remove the running db2instance and `sudo docker rm -v db2_inst_data_1` to remove the data volumes that the instance uses.  Ensure nothing is running with `sudo docker ps -a`.
 * If you want to create the docker images afresh because the code has changed in github, then `sudo docker images` to list all images.  Remove all images related to quetzal: `sudo docker rmi ibmresearch/quetzal-db2`, `sudo docker rmi bryantsai/db2-server`, `sudo docker rmi bryantsai/db2-server:db2_inst_1`.
+
+##Compiling from a git clone
+For anyone who is need of instructions to compile the code after cloning (thanks to Amgad Madkour for putting it into a form that can be put into the wiki):
+
+Quetzal includes two sub-projects where one depends on the other. To compile the project outside of docker, first clone the project and run the following command:
+
+`cd quetzal/com.ibm.research.quetzal.core`
+`mvn install -DskipTests=true`
+Please note that the install command is needed to allow the second sub-project to be compiled. To compile the second project, run the following commands.
+
+`cd quetzal/rdfstore-server`
+`man install -DskipTests=true`
+After compiling the project, the source code can be imported in Eclipse without compilation issues. In order to work with the project under Eclipse, use the import existing project into workspace option. Make sure to revise the project properties for any additional dependencies such as db2jcc4.jar.
