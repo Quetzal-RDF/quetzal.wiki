@@ -110,9 +110,11 @@ Quetzal includes two sub-projects where one depends on the other. To compile the
 `cd quetzal/com.ibm.research.quetzal.core`
 
 `mvn install -DskipTests=true`
+
 Please note that the install command is needed to allow the second sub-project to be compiled. To compile the second project, run the following commands.
 
 `cd quetzal/rdfstore-server`
 
 `mvn install -DskipTests=true`
+
 After compiling the project, the source code can be imported in Eclipse without compilation issues. In order to work with the project under Eclipse, use the import existing project into workspace option. Make sure to revise the project properties for any additional dependencies such as db2jcc4.jar.
