@@ -34,7 +34,7 @@ INSERT INTO kb_TOPKSTATS(TYPE , CNT)VALUES('nr_triples',5)`
 * To run queries run `bash quetzal/com.ibm.research.quetzal.core/docker/postgresql/run-dir.sh <query-dir>`.  A sample set of queries is provided in `quetzal/com.ibm.research.quetzal.core/docker/queries`.
 
 ## For loading into a spark docker container:
-We currently support spark 1.4.
+We currently support spark 1.6.
 
 * ``cd ~/git/quetzal/com.ibm.research.quetzal.core/docker/spark``
 
