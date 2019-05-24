@@ -43,7 +43,7 @@ We currently support spark 2.2.0
 * Build the base docker image for the project:
 `sudo docker build --no-cache -t "ibmresearch/quetzal_spark" .`  What this step does is build a docker container with Ubuntu as the OS and the spark server and hive client code installed. The -rm option removes all intermediate images in the build process, -t refers to the tag given to the image so we can re-use it later, and --no-cache tells the system to build from scratch without consulting left over images.
 
-* docker run -it -v ~/git/quetzal/:/quetzal/ -e PASSWD=<PASSWORD> ibmresearch/quetzal_spark
+* `docker run -it -v ~/git/quetzal/:/quetzal/ -e PASSWD=<PASSWORD> ibmresearch/quetzal_spark`
 
 * Copy the nt file you want to load into /data.  A sample nt file is provided for testing in `/quetzal/com.ibm.research.quetzal.core/docker/test.nt`.
 
