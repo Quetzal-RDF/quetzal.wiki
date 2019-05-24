@@ -34,20 +34,20 @@ INSERT INTO kb_TOPKSTATS(TYPE , CNT)VALUES('nr_triples',5)`
 * To run queries run `bash quetzal/com.ibm.research.quetzal.core/docker/postgresql/run-dir.sh <query-dir>`.  A sample set of queries is provided in `quetzal/com.ibm.research.quetzal.core/docker/queries`.
 
 ## For loading into a spark docker container:
-We currently support spark 1.6.
+We currently support spark 2.2.0
+
+* Build quetzal by ``cd ~/git/quetzal/com.ibm.research.quetzal.core/`` and ``mvn clean install -DskipTests=true``
 
 * ``cd ~/git/quetzal/com.ibm.research.quetzal.core/docker/spark``
 
 * Build the base docker image for the project:
-`sudo docker build --no-cache --rm -t "ibmresearch/quetzal_spark" .`  What this step does is build a docker container with Ubuntu as the OS, pre-populated with the quetzal code, as cloned from the git repository, and the spark server and hive client code installed. The -rm option removes all intermediate images in the build process, -t refers to the tag given to the image so we can re-use it later, and --no-cache tells the system to build from scratch without consulting left over images.
+`sudo docker build --no-cache -t "ibmresearch/quetzal_spark" .`  What this step does is build a docker container with Ubuntu as the OS and the spark server and hive client code installed. The -rm option removes all intermediate images in the build process, -t refers to the tag given to the image so we can re-use it later, and --no-cache tells the system to build from scratch without consulting left over images.
 
-* Copy the nt file you want to load into /tmp/test by: `cp test.nt /tmp/test/test.nt`.  A sample nt file is provided for testing in `quetzal/com.ibm.research.quetzal.core/docker/test.nt`.
+* docker run -it -v ~/git/quetzal/:/quetzal/ -e PASSWD=<PASSWORD> ibmresearch/quetzal_spark
 
-* `sudo docker run -i -t -v /tmp/test:/tmp/test -e PASSWD=<password> ibmresearch/quetzal_spark /bin/bash`.  This step will now run the docker container, and log you in as a root user, and put you in a directory called /data.  The volume in the host machine `/tmp/test` is mapped to `/tmp/test` inside the container. The password is passed in as an environment variable for the command line and used in connecting to the spark container.  Note we run everything as root because failure occur in thrift when you run as non-root.
+* Copy the nt file you want to load into /data.  A sample nt file is provided for testing in `/quetzal/com.ibm.research.quetzal.core/docker/test.nt`.
 
-* `cp /tmp/test/test.nt /data` so the rest of the scripts can access the nt file to load.
-
-*  `bash quetzal/com.ibm.research.quetzal.core/docker/spark/runLoadSpark.sh`
+*  `bash /quetzal/com.ibm.research.quetzal.core/docker/spark/runLoadSpark.sh`
 
 You should see output like:
 
@@ -56,13 +56,11 @@ INSERT INTO kb_TOPKSTATS(TYPE , CNT)VALUES('nr_triples',5)`
 
 * Your dataset is now loaded.
 
-* If you want to check the data, run `/usr/local/spark/bin/beeline` on the command line.  This will put you into a hive client.
-
-* At the beeline command, type: `!connect jdbc:hive2://localhost:10000 root <password>;`
+* If you want to check the data, run `sh /beeline.sh` on the command line.  This will put you into a hive client.
 
 * Type any sql command, example: `show tables;`
 
-* To run queries run `bash quetzal/com.ibm.research.quetzal.core/docker/spark/run-dir.sh <query-dir>`.  A sample set of queries is provided in `quetzal/com.ibm.research.quetzal.core/docker/queries`.
+* To run queries run `bash /quetzal/com.ibm.research.quetzal.core/docker/spark/run-dir.sh <query-dir>`.  A sample set of queries is provided in `/quetzal/com.ibm.research.quetzal.core/docker/queries`.
 
 ## For loading into a DB2 docker container:
 * `cd ~/git/quetzal/com.ibm.research.quetzal.core/docker/db2`
